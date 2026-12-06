@@ -1,0 +1,2 @@
+# Provide vendor_audio_prop on MediaTek trees that only declare vendor_mtk_audio_prop.
+vendor_restricted_prop(vendor_audio_prop)

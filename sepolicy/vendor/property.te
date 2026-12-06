@@ -1,0 +1,2 @@
+# Dolby vendor properties (ro.vendor.dolby.*)
+vendor_public_prop(vendor_dolby_prop)

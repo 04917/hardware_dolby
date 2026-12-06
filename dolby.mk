@@ -19,16 +19,16 @@ DOLBY_PATH := hardware/dolby
 
 # Soong Namespace
 PRODUCT_SOONG_NAMESPACES += \
-   $(DOLBY_PATH)
+    $(DOLBY_PATH)
 
 # SEPolicy
 BOARD_VENDOR_SEPOLICY_DIRS += $(DOLBY_PATH)/sepolicy/vendor
+ifneq ($(wildcard device/mediatek/sepolicy_vndr/SEPolicy.mk),)
+BOARD_VENDOR_SEPOLICY_DIRS += $(DOLBY_PATH)/sepolicy/vendor_mtk
+endif
 
-# HIDL
+# VINTF
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += $(DOLBY_PATH)/configs/vintf/dolby_framework_matrix.xml
-DEVICE_MANIFEST_FILE += \
-    $(DOLBY_PATH)/configs/vintf/vendor.dolby.hardware.dms@2.0-service.xml \
-    $(DOLBY_PATH)/configs/vintf/vendor.dolby.media.c2@1.0-service.xml
 
 # Configs
 PRODUCT_COPY_FILES += \
@@ -45,11 +45,20 @@ PRODUCT_VENDOR_PROPERTIES += \
     vendor.audio.dolby.ds2.enabled=false \
     vendor.audio.dolby.ds2.hardbypass=false
 
-# LunarisDolby
-PRODUCT_PACKAGES += \
-    LunarisDolby
+# Dolby UI app (prefers BakeliteDolby when present in tree; override with DOLBY_APP)
+ifeq ($(DOLBY_APP),)
+ifneq ($(wildcard packages/apps/BakeliteDolby/Android.bp),)
+DOLBY_APP := BakeliteDolby
+else
+DOLBY_APP := LunarisDolby
+endif
+endif
 
-# USE_HWDAP must be defined before inheriting this product file.
+PRODUCT_PACKAGES += \
+    $(DOLBY_APP)
+
+# USE_HWDAP defaults to false (SW-DAP) and must be a strict boolean for Android 17 Soong.
+USE_HWDAP ?= false
 $(call soong_config_set_bool,dolby_codec2,use_hwdap,$(USE_HWDAP))
 
 ifeq ($(USE_HWDAP),true)
@@ -61,11 +70,7 @@ PRODUCT_PACKAGES += \
     libcodec2_soft_dolby
 endif
 
-# Proprietary-files
-PRODUCT_COPY_FILES += \
-    $(DOLBY_PATH)/proprietary/vendor/etc/init/vendor.dolby.hardware.dms@2.0-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.dolby.hardware.dms@2.0-service.rc \
-    $(DOLBY_PATH)/proprietary/vendor/etc/init/vendor.dolby.media.c2@1.0-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.dolby.media.c2@1.0-service.rc
-
+# Proprietary binaries and libraries (init_rc and vintf_fragments are attached in Android.bp)
 PRODUCT_PACKAGES += \
     vendor.dolby.hardware.dms@2.0-impl \
     vendor.dolby.hardware.dms@2.0 \

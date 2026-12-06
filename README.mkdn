@@ -67,13 +67,11 @@ This preserves previously defined entries and helps prevent the device tree from
 
 ### 5. SELinux Configuration
 
-For MediaTek (MTK) devices, add the following rule to your device's `hal_dms_default.te`:
+MediaTek (`device/mediatek/sepolicy_vndr`) SELinux rules (`vendor_mtk_audio_prop` and `vendor_audio_prop`) are included automatically via `sepolicy/vendor_mtk` when `device/mediatek/sepolicy_vndr/SEPolicy.mk` is present in the tree.
 
-```te
-get_prop(hal_dms_default, vendor_mtk_audio_prop)
-```
+### 6. UI App Selection
 
-This allows the Dolby DMS HAL to read MediaTek vendor audio properties.
+When `packages/apps/BakeliteDolby` is present in the tree, `dolby.mk` automatically installs `BakeliteDolby` instead of `LunarisDolby`. You can also force a specific module with `DOLBY_APP := ...`.
 
 ## Testing
 

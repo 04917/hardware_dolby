@@ -406,6 +406,8 @@ cc_prebuilt_binary {
 			shared_libs: ["libstagefright_foundation-v33", "liblog", "libutils", "libhidlbase", "libdapparamstorage", "libdlbdsservice", "vendor.dolby.hardware.dms@2.0", "vendor.dolby.hardware.dms@2.0-impl", "libc++", "libc", "libm", "libdl", ],
 		},
 	},
+	init_rc: ["proprietary/vendor/etc/init/vendor.dolby.hardware.dms@2.0-service.rc"],
+	vintf_fragments: ["configs/vintf/vendor.dolby.hardware.dms@2.0-service.xml"],
 	compile_multilib: "64",
 	strip: {
 		none: true,
@@ -424,6 +426,8 @@ cc_prebuilt_binary {
 			shared_libs: ["libbase", "liblog", "libcodec2", "libutils", "android.hardware.media.c2@1.0", "android.hardware.media.c2@1.1", "android.hardware.media.c2@1.2", "libcodec2_hidl@1.0", "libcodec2_hidl@1.1", "libcodec2_hidl@1.2", "libcodec2_vndk", "libhidlbase", "libavservices_minijail", "libbinder", "libcodec2_store_dolby", "libc++", "libc", "libm", "libdl", ],
 		},
 	},
+	init_rc: ["proprietary/vendor/etc/init/vendor.dolby.media.c2@1.0-service.rc"],
+	vintf_fragments: ["configs/vintf/vendor.dolby.media.c2@1.0-service.xml"],
 	compile_multilib: "64",
 	strip: {
 		none: true,

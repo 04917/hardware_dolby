@@ -80,8 +80,8 @@
 
         <provider
             android:name=".provider.SummaryProvider"
-            android:authorities="org.lunaris.dolby.summary">
-        </provider>
+            android:authorities="org.lunaris.dolby.summary"
+            android:exported="true" />
 
         <service
             android:name=".service.AppProfileMonitorService"
